@@ -4,15 +4,16 @@
     <Language Id="GB" />
   </Languages>
   <Texts>
-    <TextGroup Id="Group1">
-      <Text Id="TITLE" Alignment="Center" TypographyId="Title">
-        <Translation Language="GB">&lt;title&gt;</Translation>
-      </Text>
-      <Text Id="SUBTITLE" Alignment="Center" TypographyId="Subtitle">
-        <Translation Language="GB">&lt;submsg&gt;</Translation>
-      </Text>
-      <Text Id="CANCEL" Alignment="Center" TypographyId="Button">
+    <TextGroup Id="Group1" />
+    <TextGroup Id="Unsorted">
+      <Text Id="__SingleUse_0Q0N" Alignment="Center" TypographyId="Button">
         <Translation Language="GB">CANCEL</Translation>
+      </Text>
+      <Text Id="__SingleUse_PNDT" Alignment="Center" TypographyId="Subtitle">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_7CPN" Alignment="Center" TypographyId="Title">
+        <Translation Language="GB">&lt;value&gt;</Translation>
       </Text>
     </TextGroup>
   </Texts>

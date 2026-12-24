@@ -38,3 +38,4 @@ MDK-ARM/*vguix.*
 # CMake
 build/*
 .vscode/
+IMPLEMENTATION_PLAN.md

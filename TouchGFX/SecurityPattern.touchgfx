@@ -3,7 +3,113 @@
     "Screens": [
       {
         "Name": "Screen1",
-        "Components": [],
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "bgBox",
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 15,
+              "Green": 23,
+              "Blue": 42
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "titleText",
+            "Y": 12,
+            "Width": 240,
+            "Height": 28,
+            "TextId": "__SingleUse_7CPN",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 248,
+              "Green": 250,
+              "Blue": 252
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 32
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "subtitleText",
+            "Y": 44,
+            "Width": 240,
+            "Height": 22,
+            "TextId": "__SingleUse_PNDT",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 148,
+              "Green": 163,
+              "Blue": 184
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 48
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "holdBarBg",
+            "X": 20,
+            "Y": 70,
+            "Width": 200,
+            "Height": 4,
+            "Visible": false,
+            "Color": {
+              "Red": 51,
+              "Green": 65,
+              "Blue": 85
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "holdBarFill",
+            "X": 20,
+            "Y": 70,
+            "Width": 1,
+            "Height": 4,
+            "Visible": false,
+            "Color": {
+              "Red": 245,
+              "Green": 158,
+              "Blue": 11
+            }
+          },
+          {
+            "Type": "BoxWithBorder",
+            "Name": "cancelBtnBox",
+            "X": 60,
+            "Y": 282,
+            "Width": 120,
+            "Height": 30,
+            "Visible": false,
+            "Color": {
+              "Red": 226,
+              "Green": 232,
+              "Blue": 240
+            },
+            "BorderColor": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            },
+            "BorderSize": 1
+          },
+          {
+            "Type": "TextArea",
+            "Name": "cancelBtnText",
+            "X": 60,
+            "Y": 287,
+            "Width": 120,
+            "Height": 22,
+            "TextId": "__SingleUse_0Q0N",
+            "TextRotation": "0"
+          }
+        ],
         "Interactions": []
       }
     ],

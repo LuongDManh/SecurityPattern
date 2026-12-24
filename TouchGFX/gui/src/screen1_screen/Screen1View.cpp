@@ -1,5 +1,4 @@
 #include <gui/screen1_screen/Screen1View.hpp>
-#include <texts/TextKeysAndLanguages.hpp>
 #include <touchgfx/Color.hpp>
 #include <touchgfx/canvas_widget_renderer/CanvasWidgetRenderer.hpp>
 #include <stdio.h>
@@ -21,8 +20,6 @@ Screen1View::Screen1View()
       lastHolding(false),
       lastHoldPct(0xFFU)
 {
-    titleBuf[0] = 0;
-    subtitleBuf[0] = 0;
 }
 
 void Screen1View::setupScreen()
@@ -31,49 +28,24 @@ void Screen1View::setupScreen()
 
     CanvasWidgetRenderer::setupBuffer(s_canvasBuffer, sizeof(s_canvasBuffer));
 
-    bgBox.setPosition(0, 0, 240, 320);
+    /* Enforce the Dark Mode palette in case Designer kept default colors */
     bgBox.setColor(Color::getColorFromRGB(0x0F, 0x17, 0x2A));
-    add(bgBox);
-
-    titleText.setPosition(0, 12, 240, 28);
-    titleText.setTypedText(TypedText(T_TITLE));
-    titleText.setColor(Color::getColorFromRGB(0xF8, 0xFA, 0xFC));
-    titleText.setWildcard(titleBuf);
-    add(titleText);
-
-    subtitleText.setPosition(0, 44, 240, 22);
-    subtitleText.setTypedText(TypedText(T_SUBTITLE));
-    subtitleText.setColor(Color::getColorFromRGB(0x94, 0xA3, 0xB8));
-    subtitleText.setWildcard(subtitleBuf);
-    add(subtitleText);
-
-    holdBarBg.setPosition(20, 70, 200, 4);
-    holdBarBg.setColor(Color::getColorFromRGB(0x33, 0x41, 0x55));
-    holdBarBg.setVisible(false);
-    add(holdBarBg);
-
-    holdBarFill.setPosition(20, 70, 0, 4);
-    holdBarFill.setColor(Color::getColorFromRGB(0xF5, 0x9E, 0x0B));
-    holdBarFill.setVisible(false);
-    add(holdBarFill);
+    cancelBtnText.setColor(Color::getColorFromRGB(0xE2, 0xE8, 0xF0));
+    cancelBtnBox.setVisible(false);
+    cancelBtnText.setVisible(false);
 
     patternWidget.setXY(0, 84);
     patternWidget.setPatternCallback(patternCallback);
     add(patternWidget);
 
-    cancelBtnBox.setPosition(60, 282, 120, 30);
-    cancelBtnBox.setColor(Color::getColorFromRGB(0x1E, 0x29, 0x3B));
-    cancelBtnBox.setBorderColor(Color::getColorFromRGB(0x64, 0x74, 0x8B));
-    cancelBtnBox.setBorderSize(1);
-    cancelBtnBox.setClickAction(cancelCallback);
-    cancelBtnBox.setVisible(false);
-    add(cancelBtnBox);
-
-    cancelBtnText.setPosition(60, 287, 120, 22);
-    cancelBtnText.setTypedText(TypedText(T_CANCEL));
-    cancelBtnText.setColor(Color::getColorFromRGB(0xE2, 0xE8, 0xF0));
-    cancelBtnText.setVisible(false);
-    add(cancelBtnText);
+    cancelTouchArea.setPosition(cancelBtnBox.getX(), cancelBtnBox.getY(),
+                                cancelBtnBox.getWidth(), cancelBtnBox.getHeight());
+    cancelTouchArea.setColor(Color::getColorFromRGB(0, 0, 0));
+    cancelTouchArea.setAlpha(0);
+    cancelTouchArea.setTouchable(true);
+    cancelTouchArea.setClickAction(cancelCallback);
+    cancelTouchArea.setVisible(false);
+    add(cancelTouchArea);
 }
 
 void Screen1View::tearDownScreen()
@@ -86,7 +58,7 @@ void Screen1View::onPatternCompleted(const Pattern_t& pattern)
     presenter->submitPattern(pattern);
 }
 
-void Screen1View::onCancelClicked(const BoxWithBorder& box, const ClickEvent& evt)
+void Screen1View::onCancelClicked(const Box& box, const ClickEvent& evt)
 {
     (void)box;
     if (evt.getType() == ClickEvent::RELEASED) {
@@ -161,28 +133,28 @@ void Screen1View::updateFromModel(const PatternFSM_t& fsm, bool isHoldingBtn,
     const colortype colWhite = Color::getColorFromRGB(0xF8, 0xFA, 0xFC);
     const colortype colMuted = Color::getColorFromRGB(0x94, 0xA3, 0xB8);
 
-    char subStr[SUBTITLE_BUF_SIZE];
+    char subStr[SUBTITLETEXT_SIZE];
     subStr[0] = '\0';
 
     switch (fsm.state) {
     case PATTERN_STATE_LOCKED:
         if (fsm.feedback == PATTERN_FB_TOO_SHORT) {
-            setTextAscii(titleBuf, TITLE_BUF_SIZE, "TOO SHORT");
-            setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, "Connect at least 4 dots");
+            setTextAscii(titleTextBuffer, TITLETEXT_SIZE, "TOO SHORT");
+            setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, "Connect at least 4 dots");
             titleText.setColor(colRed);
             subtitleText.setColor(colRed);
             patternWidget.setAccentColor(colRed);
         } else if (fsm.feedback == PATTERN_FB_ERROR) {
-            setTextAscii(titleBuf, TITLE_BUF_SIZE, "WRONG PATTERN");
+            setTextAscii(titleTextBuffer, TITLETEXT_SIZE, "WRONG PATTERN");
             snprintf(subStr, sizeof(subStr), "Try again (%u/%u)",
                      (unsigned)fsm.wrong_attempts, (unsigned)PATTERN_MAX_WRONG_ATTEMPTS);
-            setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, subStr);
+            setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, subStr);
             titleText.setColor(colRed);
             subtitleText.setColor(colRed);
             patternWidget.setAccentColor(colRed);
         } else {
-            setTextAscii(titleBuf, TITLE_BUF_SIZE, "DRAW PATTERN");
-            setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, "Hold USER 3s to register");
+            setTextAscii(titleTextBuffer, TITLETEXT_SIZE, "DRAW PATTERN");
+            setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, "Hold USER 3s to register");
             titleText.setColor(colWhite);
             subtitleText.setColor(colMuted);
             patternWidget.setAccentColor(colCyan);
@@ -190,42 +162,42 @@ void Screen1View::updateFromModel(const PatternFSM_t& fsm, bool isHoldingBtn,
         break;
 
     case PATTERN_STATE_UNLOCKED:
-        setTextAscii(titleBuf, TITLE_BUF_SIZE, "UNLOCKED!");
+        setTextAscii(titleTextBuffer, TITLETEXT_SIZE, "UNLOCKED!");
         snprintf(subStr, sizeof(subStr), "Auto lock in %lus...", (unsigned long)remSec);
-        setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, subStr);
+        setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, subStr);
         titleText.setColor(colGreen);
         subtitleText.setColor(colGreen);
         patternWidget.setAccentColor(colGreen);
         break;
 
     case PATTERN_STATE_LOCKOUT:
-        setTextAscii(titleBuf, TITLE_BUF_SIZE, "LOCKED OUT");
+        setTextAscii(titleTextBuffer, TITLETEXT_SIZE, "LOCKED OUT");
         snprintf(subStr, sizeof(subStr), "Try again in %lus", (unsigned long)remSec);
-        setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, subStr);
+        setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, subStr);
         titleText.setColor(colRed);
         subtitleText.setColor(colRed);
         patternWidget.setAccentColor(colRed);
         break;
 
     case PATTERN_STATE_REGISTER_DRAW:
-        setTextAscii(titleBuf, TITLE_BUF_SIZE, "REGISTER NEW");
+        setTextAscii(titleTextBuffer, TITLETEXT_SIZE, "REGISTER NEW");
         if (fsm.feedback == PATTERN_FB_TOO_SHORT) {
-            setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, "At least 4 dots required");
+            setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, "At least 4 dots required");
             titleText.setColor(colAmber);
             subtitleText.setColor(colRed);
             patternWidget.setAccentColor(colRed);
         } else if (fsm.feedback == PATTERN_FB_MISMATCH) {
-            setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, "Mismatch! Draw again");
+            setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, "Mismatch! Draw again");
             titleText.setColor(colAmber);
             subtitleText.setColor(colRed);
             patternWidget.setAccentColor(colRed);
         } else if (fsm.feedback == PATTERN_FB_SAVE_ERROR) {
-            setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, "Flash error! Retry");
+            setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, "Flash error! Retry");
             titleText.setColor(colRed);
             subtitleText.setColor(colRed);
             patternWidget.setAccentColor(colRed);
         } else {
-            setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, "Draw new pattern (4-9)");
+            setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, "Draw new pattern (4-9)");
             titleText.setColor(colAmber);
             subtitleText.setColor(colMuted);
             patternWidget.setAccentColor(colAmber);
@@ -233,14 +205,14 @@ void Screen1View::updateFromModel(const PatternFSM_t& fsm, bool isHoldingBtn,
         break;
 
     case PATTERN_STATE_REGISTER_CONFIRM:
-        setTextAscii(titleBuf, TITLE_BUF_SIZE, "CONFIRM PATTERN");
+        setTextAscii(titleTextBuffer, TITLETEXT_SIZE, "CONFIRM PATTERN");
         if (fsm.feedback == PATTERN_FB_TOO_SHORT) {
-            setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, "At least 4 dots required");
+            setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, "At least 4 dots required");
             titleText.setColor(colAmber);
             subtitleText.setColor(colRed);
             patternWidget.setAccentColor(colRed);
         } else {
-            setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, "Draw pattern again");
+            setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, "Draw pattern again");
             titleText.setColor(colAmber);
             subtitleText.setColor(colMuted);
             patternWidget.setAccentColor(colAmber);
@@ -248,8 +220,8 @@ void Screen1View::updateFromModel(const PatternFSM_t& fsm, bool isHoldingBtn,
         break;
 
     case PATTERN_STATE_REGISTER_SAVED:
-        setTextAscii(titleBuf, TITLE_BUF_SIZE, "PATTERN SAVED!");
-        setTextAscii(subtitleBuf, SUBTITLE_BUF_SIZE, "Locking device...");
+        setTextAscii(titleTextBuffer, TITLETEXT_SIZE, "PATTERN SAVED!");
+        setTextAscii(subtitleTextBuffer, SUBTITLETEXT_SIZE, "Locking device...");
         titleText.setColor(colGreen);
         subtitleText.setColor(colGreen);
         patternWidget.setAccentColor(colGreen);
@@ -258,6 +230,7 @@ void Screen1View::updateFromModel(const PatternFSM_t& fsm, bool isHoldingBtn,
 
     cancelBtnBox.setVisible(canCancel);
     cancelBtnText.setVisible(canCancel);
+    cancelTouchArea.setVisible(canCancel);
 
     titleText.invalidate();
     subtitleText.invalidate();
