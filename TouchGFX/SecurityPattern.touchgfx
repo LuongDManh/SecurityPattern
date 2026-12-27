@@ -3,6 +3,7 @@
     "Screens": [
       {
         "Name": "Screen1",
+        "CanvasBufferSize": 3600,
         "Components": [
           {
             "Type": "Box",
@@ -29,6 +30,7 @@
               "Blue": 252
             },
             "Wildcard1": {
+              "TextId": "__SingleUse_TIT0",
               "UseBuffer": true,
               "BufferSize": 32
             }
@@ -47,6 +49,7 @@
               "Blue": 184
             },
             "Wildcard1": {
+              "TextId": "__SingleUse_SUB0",
               "UseBuffer": true,
               "BufferSize": 48
             }
@@ -58,7 +61,6 @@
             "Y": 70,
             "Width": 200,
             "Height": 4,
-            "Visible": false,
             "Color": {
               "Red": 51,
               "Green": 65,
@@ -70,9 +72,8 @@
             "Name": "holdBarFill",
             "X": 20,
             "Y": 70,
-            "Width": 1,
+            "Width": 100,
             "Height": 4,
-            "Visible": false,
             "Color": {
               "Red": 245,
               "Green": 158,
@@ -86,11 +87,10 @@
             "Y": 282,
             "Width": 120,
             "Height": 30,
-            "Visible": false,
             "Color": {
-              "Red": 226,
-              "Green": 232,
-              "Blue": 240
+              "Red": 30,
+              "Green": 41,
+              "Blue": 59
             },
             "BorderColor": {
               "Red": 100,
@@ -107,7 +107,354 @@
             "Width": 120,
             "Height": 22,
             "TextId": "__SingleUse_0Q0N",
-            "TextRotation": "0"
+            "TextRotation": "0",
+            "Color": {
+              "Red": 226,
+              "Green": 232,
+              "Blue": 240
+            }
+          },
+          {
+            "Type": "Circle",
+            "Name": "dot8",
+            "X": 177,
+            "Y": 236,
+            "Width": 16,
+            "Height": 16,
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            },
+            "CenterX": 8.0,
+            "CenterY": 8.0,
+            "Radius": 3.0,
+            "LineWidth": 6.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "ring8",
+            "X": 163,
+            "Y": 222,
+            "Width": 44,
+            "Height": 44,
+            "Color": {
+              "Red": 51,
+              "Green": 65,
+              "Blue": 85
+            },
+            "CenterX": 22.0,
+            "CenterY": 22.0,
+            "Radius": 18.0,
+            "LineWidth": 3.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "dot7",
+            "X": 112,
+            "Y": 236,
+            "Width": 16,
+            "Height": 16,
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            },
+            "CenterX": 8.0,
+            "CenterY": 8.0,
+            "Radius": 3.0,
+            "LineWidth": 6.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "ring7",
+            "X": 98,
+            "Y": 222,
+            "Width": 44,
+            "Height": 44,
+            "Color": {
+              "Red": 51,
+              "Green": 65,
+              "Blue": 85
+            },
+            "CenterX": 22.0,
+            "CenterY": 22.0,
+            "Radius": 18.0,
+            "LineWidth": 3.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "dot6",
+            "X": 47,
+            "Y": 236,
+            "Width": 16,
+            "Height": 16,
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            },
+            "CenterX": 8.0,
+            "CenterY": 8.0,
+            "Radius": 3.0,
+            "LineWidth": 6.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "ring6",
+            "X": 33,
+            "Y": 222,
+            "Width": 44,
+            "Height": 44,
+            "Color": {
+              "Red": 51,
+              "Green": 65,
+              "Blue": 85
+            },
+            "CenterX": 22.0,
+            "CenterY": 22.0,
+            "Radius": 18.0,
+            "LineWidth": 3.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "dot5",
+            "X": 177,
+            "Y": 171,
+            "Width": 16,
+            "Height": 16,
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            },
+            "CenterX": 8.0,
+            "CenterY": 8.0,
+            "Radius": 3.0,
+            "LineWidth": 6.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "ring5",
+            "X": 163,
+            "Y": 157,
+            "Width": 44,
+            "Height": 44,
+            "Color": {
+              "Red": 51,
+              "Green": 65,
+              "Blue": 85
+            },
+            "CenterX": 22.0,
+            "CenterY": 22.0,
+            "Radius": 18.0,
+            "LineWidth": 3.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "dot4",
+            "X": 112,
+            "Y": 171,
+            "Width": 16,
+            "Height": 16,
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            },
+            "CenterX": 8.0,
+            "CenterY": 8.0,
+            "Radius": 3.0,
+            "LineWidth": 6.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "ring4",
+            "X": 98,
+            "Y": 157,
+            "Width": 44,
+            "Height": 44,
+            "Color": {
+              "Red": 51,
+              "Green": 65,
+              "Blue": 85
+            },
+            "CenterX": 22.0,
+            "CenterY": 22.0,
+            "Radius": 18.0,
+            "LineWidth": 3.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "dot3",
+            "X": 47,
+            "Y": 171,
+            "Width": 16,
+            "Height": 16,
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            },
+            "CenterX": 8.0,
+            "CenterY": 8.0,
+            "Radius": 3.0,
+            "LineWidth": 6.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "ring3",
+            "X": 33,
+            "Y": 157,
+            "Width": 44,
+            "Height": 44,
+            "Color": {
+              "Red": 51,
+              "Green": 65,
+              "Blue": 85
+            },
+            "CenterX": 22.0,
+            "CenterY": 22.0,
+            "Radius": 18.0,
+            "LineWidth": 3.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "dot2",
+            "X": 177,
+            "Y": 106,
+            "Width": 16,
+            "Height": 16,
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            },
+            "CenterX": 8.0,
+            "CenterY": 8.0,
+            "Radius": 3.0,
+            "LineWidth": 6.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "ring2",
+            "X": 163,
+            "Y": 92,
+            "Width": 44,
+            "Height": 44,
+            "Color": {
+              "Red": 51,
+              "Green": 65,
+              "Blue": 85
+            },
+            "CenterX": 22.0,
+            "CenterY": 22.0,
+            "Radius": 18.0,
+            "LineWidth": 3.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "dot1",
+            "X": 112,
+            "Y": 106,
+            "Width": 16,
+            "Height": 16,
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            },
+            "CenterX": 8.0,
+            "CenterY": 8.0,
+            "Radius": 3.0,
+            "LineWidth": 6.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "ring1",
+            "X": 98,
+            "Y": 92,
+            "Width": 44,
+            "Height": 44,
+            "Color": {
+              "Red": 51,
+              "Green": 65,
+              "Blue": 85
+            },
+            "CenterX": 22.0,
+            "CenterY": 22.0,
+            "Radius": 18.0,
+            "LineWidth": 3.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "dot0",
+            "X": 47,
+            "Y": 106,
+            "Width": 16,
+            "Height": 16,
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            },
+            "CenterX": 8.0,
+            "CenterY": 8.0,
+            "Radius": 3.0,
+            "LineWidth": 6.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "Circle",
+            "Name": "ring0",
+            "X": 33,
+            "Y": 92,
+            "Width": 44,
+            "Height": 44,
+            "Color": {
+              "Red": 51,
+              "Green": 65,
+              "Blue": 85
+            },
+            "CenterX": 22.0,
+            "CenterY": 22.0,
+            "Radius": 18.0,
+            "LineWidth": 3.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
           }
         ],
         "Interactions": []

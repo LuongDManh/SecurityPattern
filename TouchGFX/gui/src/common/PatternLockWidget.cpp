@@ -29,6 +29,11 @@ PatternLockWidget::PatternLockWidget()
 
     Pattern_Reset(&currentPattern);
 
+    for (uint8_t i = 0U; i < PATTERN_MAX_LEN; i++) {
+        outerRings[i] = 0;
+        innerDots[i] = 0;
+    }
+
     idleRingPainter.setColor(Color::getColorFromRGB(0x33, 0x41, 0x55));
     idleDotPainter.setColor(Color::getColorFromRGB(0x64, 0x74, 0x8B));
     activePainter.setColor(Color::getColorFromRGB(0x38, 0xBD, 0xF8));
@@ -50,23 +55,15 @@ PatternLockWidget::PatternLockWidget()
     rubberLine.setLineEndingStyle(Line::ROUND_CAP_ENDING);
     rubberLine.setVisible(false);
     add(rubberLine);
+}
 
+void PatternLockWidget::bindDots(Circle* rings[PATTERN_MAX_LEN], Circle* dots[PATTERN_MAX_LEN])
+{
     for (uint8_t i = 0U; i < PATTERN_MAX_LEN; i++) {
-        outerRings[i].setPosition(DOT_X[i] - 22, DOT_Y[i] - 22, 44, 44);
-        outerRings[i].setCenter(22, 22);
-        outerRings[i].setRadius(18);
-        outerRings[i].setLineWidth(3);
-        outerRings[i].setArc(0, 360);
-        outerRings[i].setPainter(idleRingPainter);
-        add(outerRings[i]);
-
-        innerDots[i].setPosition(DOT_X[i] - 8, DOT_Y[i] - 8, 16, 16);
-        innerDots[i].setCenter(8, 8);
-        innerDots[i].setRadius(6);
-        innerDots[i].setLineWidth(0);
-        innerDots[i].setArc(0, 360);
-        innerDots[i].setPainter(idleDotPainter);
-        add(innerDots[i]);
+        outerRings[i] = rings[i];
+        innerDots[i] = dots[i];
+        outerRings[i]->setPainter(idleRingPainter);
+        innerDots[i]->setPainter(idleDotPainter);
     }
 }
 
@@ -131,8 +128,12 @@ void PatternLockWidget::refreshVisuals()
 {
     for (uint8_t i = 0U; i < PATTERN_MAX_LEN; i++) {
         bool selected = Pattern_Contains(&currentPattern, i);
-        outerRings[i].setPainter(selected ? activePainter : idleRingPainter);
-        innerDots[i].setPainter(selected ? activePainter : idleDotPainter);
+        if (outerRings[i] != 0) {
+            outerRings[i]->setPainter(selected ? activePainter : idleRingPainter);
+        }
+        if (innerDots[i] != 0) {
+            innerDots[i]->setPainter(selected ? activePainter : idleDotPainter);
+        }
     }
 
     for (uint8_t i = 0U; i < PATTERN_MAX_LEN - 1U; i++) {

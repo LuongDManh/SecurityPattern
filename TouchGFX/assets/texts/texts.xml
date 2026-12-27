@@ -15,6 +15,12 @@
       <Text Id="__SingleUse_7CPN" Alignment="Center" TypographyId="Title">
         <Translation Language="GB">&lt;value&gt;</Translation>
       </Text>
+      <Text Id="__SingleUse_TIT0" Alignment="Left" TypographyId="Title">
+        <Translation Language="GB">DRAW PATTERN</Translation>
+      </Text>
+      <Text Id="__SingleUse_SUB0" Alignment="Left" TypographyId="Subtitle">
+        <Translation Language="GB">Hold USER 3s to register</Translation>
+      </Text>
     </TextGroup>
   </Texts>
   <Typographies>

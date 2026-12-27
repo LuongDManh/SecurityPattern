@@ -28,8 +28,12 @@ void Screen1View::setupScreen()
 
     CanvasWidgetRenderer::setupBuffer(s_canvasBuffer, sizeof(s_canvasBuffer));
 
-    /* Enforce the Dark Mode palette in case Designer kept default colors */
+    /* Enforce the Dark Mode palette and initial hidden state (Designer keeps widgets visible for preview) */
     bgBox.setColor(Color::getColorFromRGB(0x0F, 0x17, 0x2A));
+    holdBarBg.setVisible(false);
+    holdBarFill.setVisible(false);
+    holdBarFill.setWidth(0);
+    cancelBtnBox.setColor(Color::getColorFromRGB(0x1E, 0x29, 0x3B));
     cancelBtnText.setColor(Color::getColorFromRGB(0xE2, 0xE8, 0xF0));
     cancelBtnBox.setVisible(false);
     cancelBtnText.setVisible(false);
@@ -37,6 +41,18 @@ void Screen1View::setupScreen()
     patternWidget.setXY(0, 84);
     patternWidget.setPatternCallback(patternCallback);
     add(patternWidget);
+
+    /* Use the 9 dots designed in TouchGFX Designer; re-add them above the widget's
+     * connecting lines so the lines pass underneath the dots. */
+    Circle* rings[PATTERN_MAX_LEN] = { &ring0, &ring1, &ring2, &ring3, &ring4, &ring5, &ring6, &ring7, &ring8 };
+    Circle* dots[PATTERN_MAX_LEN]  = { &dot0, &dot1, &dot2, &dot3, &dot4, &dot5, &dot6, &dot7, &dot8 };
+    patternWidget.bindDots(rings, dots);
+    for (uint8_t i = 0U; i < PATTERN_MAX_LEN; i++) {
+        remove(*rings[i]);
+        add(*rings[i]);
+        remove(*dots[i]);
+        add(*dots[i]);
+    }
 
     cancelTouchArea.setPosition(cancelBtnBox.getX(), cancelBtnBox.getY(),
                                 cancelBtnBox.getWidth(), cancelBtnBox.getHeight());

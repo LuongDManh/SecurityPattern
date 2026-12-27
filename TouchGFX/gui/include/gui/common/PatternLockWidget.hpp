@@ -18,6 +18,8 @@ public:
     PatternLockWidget();
     virtual ~PatternLockWidget() {}
 
+    /* Dots are drawn by Circle widgets designed in TouchGFX Designer (owned by the view) */
+    void bindDots(touchgfx::Circle* rings[PATTERN_MAX_LEN], touchgfx::Circle* dots[PATTERN_MAX_LEN]);
     void setPatternCallback(touchgfx::GenericCallback<const Pattern_t&>& callback);
     void setInputEnabled(bool enabled);
     void setAccentColor(touchgfx::colortype color);
@@ -41,8 +43,8 @@ private:
 
     touchgfx::Line   segLines[PATTERN_MAX_LEN - 1];
     touchgfx::Line   rubberLine;
-    touchgfx::Circle outerRings[PATTERN_MAX_LEN];
-    touchgfx::Circle innerDots[PATTERN_MAX_LEN];
+    touchgfx::Circle* outerRings[PATTERN_MAX_LEN];
+    touchgfx::Circle* innerDots[PATTERN_MAX_LEN];
 
     touchgfx::PainterRGB565 idleRingPainter;
     touchgfx::PainterRGB565 idleDotPainter;
