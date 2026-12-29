@@ -3,7 +3,8 @@
     "Screens": [
       {
         "Name": "Screen1",
-        "CanvasBufferSize": 3600,
+        "OverrideDefaultBufferSize": true,
+        "CanvasBufferSize": 12288,
         "Components": [
           {
             "Type": "Box",
@@ -33,7 +34,9 @@
               "TextId": "__SingleUse_TIT0",
               "UseBuffer": true,
               "BufferSize": 32
-            }
+            },
+            "Fadeable": true,
+            "Moveable": true
           },
           {
             "Type": "TextArea",
@@ -52,67 +55,77 @@
               "TextId": "__SingleUse_SUB0",
               "UseBuffer": true,
               "BufferSize": 48
-            }
+            },
+            "Fadeable": true
           },
           {
-            "Type": "Box",
-            "Name": "holdBarBg",
+            "Type": "BoxProgress",
+            "Name": "holdProgress",
             "X": 20,
             "Y": 70,
             "Width": 200,
-            "Height": 4,
-            "Color": {
-              "Red": 51,
-              "Green": 65,
-              "Blue": 85
-            }
-          },
-          {
-            "Type": "Box",
-            "Name": "holdBarFill",
-            "X": 20,
-            "Y": 70,
-            "Width": 100,
-            "Height": 4,
+            "Height": 5,
             "Color": {
               "Red": 245,
               "Green": 158,
               "Blue": 11
-            }
+            },
+            "Direction": "Right",
+            "FileNameBackground": "__generated\\alternate_theme_images_widgets_boxprogress_thin_small.png",
+            "IndicatorPositionWidth": 200,
+            "IndicatorPositionHeight": 5,
+            "ProgressRangeMax": 100
           },
           {
-            "Type": "BoxWithBorder",
-            "Name": "cancelBtnBox",
+            "Type": "FlexButton",
+            "Name": "cancelBtn",
             "X": 60,
             "Y": 282,
             "Width": 120,
             "Height": 30,
-            "Color": {
-              "Red": 30,
-              "Green": 41,
-              "Blue": 59
+            "ButtonTrigger": {
+              "Type": "ClickButtonTrigger"
             },
-            "BorderColor": {
-              "Red": 100,
-              "Green": 116,
-              "Blue": 139
-            },
-            "BorderSize": 1
-          },
-          {
-            "Type": "TextArea",
-            "Name": "cancelBtnText",
-            "X": 60,
-            "Y": 287,
-            "Width": 120,
-            "Height": 22,
-            "TextId": "__SingleUse_0Q0N",
-            "TextRotation": "0",
-            "Color": {
-              "Red": 226,
-              "Green": 232,
-              "Blue": 240
-            }
+            "ButtonStyles": [
+              {
+                "Type": "TextButtonStyle",
+                "TextId": "__SingleUse_MV52",
+                "TextRotation": "0",
+                "ColorReleased": {
+                  "Red": 226,
+                  "Green": 232,
+                  "Blue": 240
+                },
+                "ColorPressed": {
+                  "Red": 226,
+                  "Green": 232,
+                  "Blue": 240
+                }
+              },
+              {
+                "Type": "BoxWithBorderButtonStyle",
+                "Width": 120,
+                "Height": 30,
+                "LockToFlexButtonSize": true,
+                "BorderSize": 1,
+                "ColorPressed": {
+                  "Red": 51,
+                  "Green": 65,
+                  "Blue": 85
+                },
+                "ColorBorderReleased": {
+                  "Red": 100,
+                  "Green": 116,
+                  "Blue": 139
+                },
+                "ColorBorderPressed": {
+                  "Red": 56,
+                  "Green": 189,
+                  "Blue": 248
+                }
+              }
+            ],
+            "Fadeable": true
           },
           {
             "Type": "Circle",
@@ -457,7 +470,19 @@
             "CapPrecision": "Butt"
           }
         ],
-        "Interactions": []
+        "Interactions": [
+          {
+            "InteractionName": "Interaction1",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "cancelBtn"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "onCancelClicked"
+            }
+          }
+        ]
       }
     ],
     "CustomContainerDefinitions": [],
