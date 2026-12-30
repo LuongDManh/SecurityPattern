@@ -9,8 +9,17 @@
 extern "C" {
 #endif
 
-void LedStatus_Update(PatternState_t state, PatternFeedback_t feedback,
-                      bool is_holding_btn, uint32_t now_ms);
+#define BUZZER_ERROR_BEEP_MS   200U
+#define BUZZER_LOCKOUT_BEEP_MS 1000U
+
+typedef struct {
+    bool green_on;
+    bool red_on;
+    bool buzzer_on;
+} LedStatusOut_t;
+
+LedStatusOut_t LedStatus_ComputeOutputs(const PatternFSM_t *fsm, bool is_holding_btn, uint32_t now_ms);
+void LedStatus_Update(const PatternFSM_t *fsm, bool is_holding_btn, uint32_t now_ms);
 
 #ifdef __cplusplus
 }

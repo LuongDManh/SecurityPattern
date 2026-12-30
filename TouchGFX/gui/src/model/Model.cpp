@@ -60,7 +60,7 @@ void Model::tick()
     PatternFSM_Tick(&fsm, lastNowMs);
 
 #ifndef SIMULATOR
-    LedStatus_Update(fsm.state, fsm.feedback, ButtonHandler_IsHolding(&btn), lastNowMs);
+    LedStatus_Update(&fsm, ButtonHandler_IsHolding(&btn), lastNowMs);
 #endif
 
     if (modelListener != 0) {

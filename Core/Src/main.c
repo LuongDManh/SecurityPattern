@@ -634,9 +634,9 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(USER_BTN_GPIO_Port, &GPIO_InitStruct);
 
-  /* Status LEDs: LD3 (PG13 Green), LD4 (PG14 Red) */
-  HAL_GPIO_WritePin(GPIOG, LD3_GREEN_Pin | LD4_RED_Pin, GPIO_PIN_RESET);
-  GPIO_InitStruct.Pin = LD3_GREEN_Pin | LD4_RED_Pin;
+  /* Status LEDs: LD3 (PG13 Green), LD4 (PG14 Red) & Active Buzzer (PG2) */
+  HAL_GPIO_WritePin(GPIOG, LD3_GREEN_Pin | LD4_RED_Pin | BUZZER_Pin, GPIO_PIN_RESET);
+  GPIO_InitStruct.Pin = LD3_GREEN_Pin | LD4_RED_Pin | BUZZER_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

@@ -13,7 +13,7 @@ Hệ thống hoàn thiện chạy ổn định trên kit **STM32F429I-DISC1** v�
 - Lưới 9 điểm chuẩn Android: yêu cầu 4–9 điểm, không trùng lặp, tự động nối điểm trung gian (8 cặp 2 chiều), tối ưu chống nhả tay thoáng qua (**70 ms** micro-drop debounce) và phân tách bán kính bắt điểm (`R_hit_press = 24 px`, `R_hit_drag = 18 px`) cho cảm ứng điện trở STMPE811.
 - Khởi động lần đầu (Flash trống) tự động vào chế độ đăng ký; các lần đổi pattern sau (giữ `PA0` 3 giây) có thanh tiến trình và nút `CANCEL` để hủy.
 - Mở khóa đúng hiển thị `UNLOCKED!` + bật LED xanh `LD3`, tự động khóa lại sau **5 giây**.
-- Nhập sai 5 lần liên tiếp tạm khóa đếm ngược **15 giây** (`LOCKED OUT`) + nhấp nháy LED đỏ `LD4` (giữ `PA0` 3 giây vẫn có thể ghi đè để đăng ký lại).
+- Nhập sai 5 lần liên tiếp tạm khóa đếm ngược **15 giây** (`LOCKED OUT`) + nhấp nháy LED đỏ `LD4` + còi bíp dài (giữ `PA0` 3 giây vẫn có thể ghi đè để đăng ký lại); mỗi lần nhập sai đều có LED `LD4` & còi bíp ngắn.
 - Lưu trữ trên **Flash Sector 23** (`0x081E0000`, 128 KB) dạng **append-only 32-byte slot** (< 1 ms, không gây đơ màn hình), kèm **Software CRC32**, **atomic commit** và chống **torn-write**.
 
 ### Ảnh minh họa
@@ -41,6 +41,7 @@ Hệ thống hoàn thiện chạy ổn định trên kit **STM32F429I-DISC1** v�
   - Cảm ứng điện trở **STMPE811** qua `I2C3`.
   - Nút nhấn **USER B1 (`PA0`)** mức tích cực cao (Active HIGH, giữ 3 giây để đăng ký).
   - LED trạng thái: **`LD3` (`PG13` - Xanh lá)** và **`LD4` (`PG14` - Đỏ)**.
+  - Còi báo chủ động (**Active Buzzer**): chân dương (`+`) nối **`PG2`**, chân âm nối `GND` (bíp ngắn 200 ms khi sai, bíp dài 1000 ms khi vào Lockout).
 - **Phần mềm & Công cụ**:
   - **TouchGFX Designer 4.27.0** (kiến trúc MVP với **2 Custom Container** + **6 Screen** khớp 1-1 với máy trạng thái, dùng `SlideTransition` / `FadeAnimator` / `MoveAnimator`, `CanvasBufferSize = 12288` do Designer quản lý trong `ViewBase`).
   - **STM32CubeIDE** (ARM GCC Toolchain, ST-LINK GDB Server).
@@ -88,8 +89,8 @@ Hệ thống hoàn thiện chạy ổn định trên kit **STM32F429I-DISC1** v�
 |             Hardware Service Layer (STM32F429 HAL)                     |
 |  +--------------------+  +--------------------+  +------------------+  |
 |  | pattern_storage.c  |  |  button_handler.c  |  |   led_status.c   |  |
-|  | (Flash Sector 23,  |  | (PA0 30ms debounce |  | (LD3 PG13,       |  |
-|  |  Append + SW CRC32)|  |  + 3000ms hold)    |  |  LD4 PG14)       |  |
+|  | (Flash Sector 23,  |  | (PA0 30ms debounce |  | (LD3 PG13, LD4   |  |
+|  |  Append + SW CRC32)|  |  + 3000ms hold)    |  |  PG14, Buzzer PG2)|  |
 |  +--------------------+  +--------------------+  +------------------+  |
 +------------------------------------------------------------------------+
 ```
@@ -163,12 +164,12 @@ Trong `STM32F429XX_FLASH.ld`, 128 KB cuối của Flash nội được tách kh�
 | Thành phần | Vai trò |
 | :--- | :--- |
 | `STM32F429XX_FLASH.ld` | Tách vùng `FLASH_STORAGE` (128 KB, `0x081E0000`) và giữ nguyên `SDRAM` |
-| `Core/Inc/main.h`, `Core/Src/main.c` | Khởi tạo ngoại vi STM32F429 + GPIO cho nút `PA0` và LED `PG13`/`PG14` |
+| `Core/Inc/main.h`, `Core/Src/main.c` | Khởi tạo ngoại vi STM32F429 + GPIO cho nút `PA0`, LED `PG13`/`PG14` và còi `PG2` |
 | `Core/Src/pattern_logic.c/.h` | Quy tắc lưới 3×3 Android, kiểm tra hợp lệ, tự động nối điểm trung gian, so sánh |
 | `Core/Src/pattern_fsm.c/.h` | Máy trạng thái ứng dụng thống nhất theo mốc `now_ms`, quản lý 5s unlock & 15s lockout |
 | `Core/Src/pattern_storage.c/.h` | Đọc/ghi append-only trên Flash Sector 23, Software CRC32, chống torn-write |
 | `Core/Src/button_handler.c/.h` | Chống dội phím 30 ms, đếm giữ liên tục 3000 ms (one-shot) và tính tiến độ `0..100%` |
-| `Core/Src/led_status.c/.h` | Điều khiển LED `LD3` (Green) và `LD4` (Red) theo trạng thái hệ thống |
+| `Core/Src/led_status.c/.h` | Điều khiển LED `LD3` (Green), `LD4` (Red) và còi chủ động `PG2` (bíp sai 200 ms, Lockout 1000 ms) |
 | `TouchGFX/assets/texts/texts.xml` | Khai báo các Typography (`Title`, `Subtitle`, `Button`, `Large`...) và Text IDs cho 6 màn hình |
 | `TouchGFX/SecurityPattern.touchgfx` | Định nghĩa 2 Custom Container (`HoldBar`, `PatternGrid`), 6 Screen có chữ/màu riêng, `CustomActions` & mũi tên chuyển Screen |
 | `TouchGFX/gui/.../HoldBar.cpp/.hpp` | Custom Container quản lý `holdProgress` giữ `PA0` 3s và helper UI dùng chung (`PatternUi`) |
@@ -250,42 +251,10 @@ gcc -Wall -Wextra -Werror -std=c11 -DHOST_TEST -I Core/Inc \
     Core/Src/pattern_fsm.c \
     Core/Src/button_handler.c \
     Core/Src/pattern_storage.c \
+    Core/Src/led_status.c \
     Tests/test_pattern.c \
     -o Tests/test_pattern
 ./Tests/test_pattern
 ```
 
 ---
-
-## 7. KẾT QUẢ
-
-### Video sản phẩm
-<!-- Kéo thả file demo.mp4 vào GitHub để nhúng trình phát video trực tiếp, hoặc dán link video -->
-- *(Chèn video demo thực tế trên kit STM32F429I-DISC1 tại đây)*
-
-### Ảnh chụp sản phẩm
-
-<p align="center">
-  <!-- <img src="docs/images/first_boot.jpg" width="320"><br> -->
-  <b>Hình 2.</b> Màn hình đăng ký pattern lần đầu khi Flash trống (<code>REGISTER NEW</code>).
-</p>
-
-<p align="center">
-  <!-- <img src="docs/images/locked.jpg" width="320"><br> -->
-  <b>Hình 3.</b> Màn hình khóa hiển thị lưới 9 điểm (<code>DRAW PATTERN</code>).
-</p>
-
-<p align="center">
-  <!-- <img src="docs/images/unlocked.jpg" width="320"><br> -->
-  <b>Hình 4.</b> Mở khóa thành công (<code>UNLOCKED!</code>), LED LD3 sáng và đếm ngược tự khóa 5 giây.
-</p>
-
-<p align="center">
-  <!-- <img src="docs/images/lockout.jpg" width="320"><br> -->
-  <b>Hình 5.</b> Tạm khóa đếm ngược 15 giây sau 5 lần nhập sai liên tiếp (<code>LOCKED OUT</code>).
-</p>
-
-<p align="center">
-  <!-- <img src="docs/images/register_confirm.jpg" width="320"><br> -->
-  <b>Hình 6.</b> Giữ nút USER (PA0) 3 giây để đăng ký & xác nhận pattern mới (<code>CONFIRM PATTERN</code>).
-</p>

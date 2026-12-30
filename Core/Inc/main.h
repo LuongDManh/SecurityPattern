@@ -76,6 +76,8 @@ void Error_Handler(void);
 #define LD3_GREEN_GPIO_Port  GPIOG
 #define LD4_RED_Pin          GPIO_PIN_14
 #define LD4_RED_GPIO_Port    GPIOG
+#define BUZZER_Pin           GPIO_PIN_2
+#define BUZZER_GPIO_Port     GPIOG
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

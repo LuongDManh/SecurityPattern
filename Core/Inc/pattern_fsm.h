@@ -45,6 +45,7 @@ typedef struct {
     bool              has_stored_pattern;
     uint8_t           wrong_attempts;
     uint32_t          state_enter_ms;
+    uint32_t          feedback_enter_ms;
     uint32_t          feedback_until_ms;
     bool              feedback_active;
     PatternLoadFn_t   load_fn;

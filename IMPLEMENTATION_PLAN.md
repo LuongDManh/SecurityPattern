@@ -5,7 +5,7 @@ Xây dựng ứng dụng mở khóa bằng mẫu hình (**Pattern Lock 3×3** gi
 1. **Đăng ký (Register & Confirm)**: Nhấn giữ nút **USER màu xanh dương (B1 - `PA0`)** trên kit đủ **3 giây** để vào chế độ tạo pattern mới, vẽ 2 lần để xác nhận, và lưu vĩnh viễn xuống Flash nội. Lần khởi động đầu tiên (Flash trống/chưa có pattern) tự động vào thẳng chế độ đăng ký (ẩn nút `CANCEL` cho đến khi lưu xong pattern đầu tiên); các lần đăng ký lại sau có nút `CANCEL`.
 2. **Kiểm tra (Verify & Lockout)**: Ở trạng thái khóa, hiển thị lưới 9 điểm cho phép người dùng vuốt nhập pattern theo chuẩn Android (tối thiểu 4 điểm, tối đa 9 điểm, tự động nối điểm trung gian).
    - Nhập đúng: hiển thị thông báo `UNLOCKED!` (xanh lá + LED `LD3`), tự động khóa lại sau **5 giây**.
-   - Nhập sai: báo lỗi đỏ + LED `LD4`; nhập sai **5 lần liên tiếp** sẽ tạm khóa đếm ngược **15 giây** (giữ `PA0` 3s vẫn có thể ghi đè để đăng ký lại).
+   - Nhập sai: báo lỗi đỏ + LED `LD4` + còi bíp ngắn (`PG2`, 200 ms); nhập sai **5 lần liên tiếp** sẽ tạm khóa đếm ngược **15 giây** + còi bíp dài **1000 ms** (giữ `PA0` 3s vẫn có thể ghi đè để đăng ký lại).
 3. **Lưu trữ vĩnh viễn (Persistent Flash Storage)**: Lưu pattern vào **Flash Sector 23** (`0x081E0000`, Bank 2, 128 KB) kèm Magic + Software CRC32 và cơ chế ghi nối tiếp (append-only 32-byte slot) để ghi tức thời (< 1 ms, không đơ màn hình) và đọc lại sau khi reset/mất nguồn.
 
 ---
@@ -17,7 +17,7 @@ Xây dựng ứng dụng mở khóa bằng mẫu hình (**Pattern Lock 3×3** gi
 - **Linker Script đang dùng**: Cả `STM32CubeIDE/.project` và `gcc/Makefile` đều dùng `STM32F429XX_FLASH.ld` ở thư mục gốc (có vùng `SDRAM` và section `TouchGFX_Framebuffer` cần giữ nguyên).
 - **Cấu trúc UI TouchGFX đã triển khai**: `TouchGFX/SecurityPattern.touchgfx` thiết kế theo kiến trúc **2 Custom Container (`HoldBar`, `PatternGrid`) + 6 Screen khớp 1-1 với máy trạng thái** (`ScreenLock`, `ScreenUnlocked`, `ScreenLockout`, `ScreenRegisterDraw`, `ScreenRegisterConfirm`, `ScreenRegisterSaved`). Mỗi Screen tự sở hữu chữ/màu mặc định, nút bấm, và các Interaction `CustomActions` (`TriggerWhen` → `ActionGotoScreen`) do TouchGFX Designer sinh sẵn; code được sinh bằng TouchGFX Designer 4.27.0 (`tgfx generate` / `F4`).
 - **Luồng thực thi FreeRTOS**: Trong `Core/Src/main.c`, `defaultTask` được comment bỏ để hệ thống chỉ chạy **1 luồng thực thi duy nhất (`GUI_Task`, stack 32 KB)** cho cả TouchGFX lẫn `Model::tick()`.
-- **GPIO đã khởi tạo**: `Core/Src/main.c` và `Core/Inc/main.h` cấu hình chân `PA0` (`USER_BTN_Pin`, Input NoPull) và `PG13`/`PG14` (`LD3_GREEN_Pin`/`LD4_RED_Pin`, Output Push-Pull).
+- **GPIO đã khởi tạo**: `Core/Src/main.c` và `Core/Inc/main.h` cấu hình chân `PA0` (`USER_BTN_Pin`, Input NoPull), `PG13`/`PG14` (`LD3_GREEN_Pin`/`LD4_RED_Pin`, Output Push-Pull) và `PG2` (`BUZZER_Pin`, Output Push-Pull).
 - **STM32CubeIDE project links**: `STM32CubeIDE/.project` dùng `<linkedResources>` tường minh; `touchgfx update_project` tự động đồng bộ các file TouchGFX mới và đã khai báo link cho 5 file C trong `Core/Src/`.
 
 ### 2. Quyết định thiết kế đã thống nhất
@@ -25,7 +25,7 @@ Xây dựng ứng dụng mở khóa bằng mẫu hình (**Pattern Lock 3×3** gi
 - **Toolchain chính**: **TouchGFX Designer (Generate Code) + STM32CubeIDE** (đồng thời tương thích `gcc/Makefile`).
 - **First boot (Flash trống)**: Tự động vào `REGISTER_DRAW` (không cho `CANCEL` cho đến khi lưu pattern đầu tiên); các lần đăng ký lại sau có nút `CANCEL`.
 - **Mở khóa & chống thử sai**: Tự khóa lại sau **5 giây** khi unlock thành công; tạm khóa đếm ngược **15 giây** sau **5 lần nhập sai liên tiếp** (giữ `PA0` 3s vẫn ghi đè được).
-- **Ngôn ngữ & phản hồi phần cứng**: Giao diện **tiếng Anh** (Dark Mode 240×320, font `verdana.ttf` với wildcard ASCII `0x20-0x7E`) + thanh progress mảnh khi giữ `PA0` + LED **`LD3` (`PG13` Green)** & **`LD4` (`PG14` Red)**.
+- **Ngôn ngữ & phản hồi phần cứng**: Giao diện **tiếng Anh** (Dark Mode 240×320, font `verdana.ttf` với wildcard ASCII `0x20-0x7E`) + thanh progress mảnh khi giữ `PA0` + LED **`LD3` (`PG13` Green)**, **`LD4` (`PG14` Red)** và còi chủ động **`BUZZER` (`PG2`, Active HIGH)**.
 
 ---
 
@@ -54,7 +54,7 @@ flowchart TD
     subgraph HAL["Hardware Service Layer (STM32F429 HAL)"]
         FS["pattern_storage.c/.h\n(Flash Sector 23, Append-only 32B slots + SW CRC32)"]
         BTN["button_handler.c/.h\n(PA0 30ms debounce + 3000ms long-press)"]
-        LED["led_status.c/.h\n(LD3 PG13 Green, LD4 PG14 Red)"]
+        LED["led_status.c/.h\n(LD3 PG13, LD4 PG14, Buzzer PG2)"]
     end
 
     M --> SM
@@ -120,7 +120,7 @@ MEMORY
 #### [MODIFY] `Core/Inc/main.h` & `Core/Src/main.c`
 Bổ sung định nghĩa chân trong khối `USER CODE BEGIN Private defines` của `main.h` và khởi tạo GPIO trong khối `USER CODE BEGIN MX_GPIO_Init_2` của `main.c` (an toàn khi regenerate bằng CubeMX):
 - `USER_BTN_Pin` = `GPIO_PIN_0`, `USER_BTN_GPIO_Port` = `GPIOA` (`GPIO_MODE_INPUT`, `GPIO_NOPULL`, Active HIGH — kit đã có pull-down R16 ngoài).
-- `LD3_GREEN_Pin` = `GPIO_PIN_13`, `LD4_RED_Pin` = `GPIO_PIN_14`, Port `GPIOG` (`GPIO_MODE_OUTPUT_PP`, `GPIO_NOPULL`, mức ban đầu `GPIO_PIN_RESET`).
+- `LD3_GREEN_Pin` = `GPIO_PIN_13`, `LD4_RED_Pin` = `GPIO_PIN_14`, `BUZZER_Pin` = `GPIO_PIN_2`, Port `GPIOG` (`GPIO_MODE_OUTPUT_PP`, `GPIO_NOPULL`, mức ban đầu `GPIO_PIN_RESET`). *(Lưu ý: không dùng `PE8` vì `PE8` là chân `FMC_D5` nối cứng SDRAM).*
 
 #### [MODIFY] `STM32CubeIDE/.project`
 Thứ tự thực hiện: chạy **Generate Code (F4)** trong TouchGFX Designer trước (`PostGenerateTargetCommand` chạy `touchgfx update_project` để tự đăng ký các file trong `TouchGFX/gui/`), **sau đó** bổ sung `<link>` trong `<linkedResources>` của `STM32CubeIDE/.project` cho 5 file C mới trong `Core/Src/`:
@@ -207,7 +207,7 @@ Quản lý toàn bộ trạng thái, thời gian, đếm sai và sự kiện:
 
 ---
 
-### Thành phần 4: Nút nhấn `PA0` (giữ 3s) & LED phản hồi
+### Thành phần 4: Nút nhấn `PA0` (giữ 3s), LED & Còi phản hồi
 
 #### [NEW] `Core/Inc/button_handler.h` & `Core/Src/button_handler.c`
 - Chống dội phím 30 ms bằng polling theo `HAL_GetTick()` trong `Model::tick()` (~60 Hz).
@@ -217,6 +217,7 @@ Quản lý toàn bộ trạng thái, thời gian, đếm sai và sự kiện:
 #### [NEW] `Core/Inc/led_status.h` & `Core/Src/led_status.c`
 - `LD3` (`PG13` Green): Sáng khi `UNLOCKED` hoặc `REGISTER_SAVED`; nhấp nháy nhanh (~150 ms) khi đang giữ nút `PA0` hướng tới 3s.
 - `LD4` (`PG14` Red): Sáng/nhấp nháy khi nhập sai pattern hoặc đang trong trạng thái `LOCKOUT` 15 giây.
+- `BUZZER` (`PG2` Active HIGH): Kêu **200 ms** (`BUZZER_ERROR_BEEP_MS`) mỗi lần nhập sai / quá ngắn / không khớp, và kêu **1000 ms** (`BUZZER_LOCKOUT_BEEP_MS`) khi vừa chuyển vào `LOCKOUT` (tắt ngay nếu nhấn giữ `PA0` 3s thoát `LOCKOUT`).
 
 ---
 
@@ -283,7 +284,7 @@ Custom Widget kế thừa `touchgfx::Container`:
 ### 1. Kiểm thử tự động trên PC (Host Unit Tests)
 Viết `Tests/test_pattern.c` và biên dịch chạy trực tiếp trên PC bằng `gcc` (không cần phần cứng):
 ```powershell
-gcc -Wall -Wextra -Werror -std=c11 -DHOST_TEST -I Core/Inc Core/Src/pattern_logic.c Core/Src/pattern_fsm.c Core/Src/button_handler.c Core/Src/pattern_storage.c Tests/test_pattern.c -o Tests/test_pattern.exe
+gcc -Wall -Wextra -Werror -std=c11 -DHOST_TEST -I Core/Inc Core/Src/pattern_logic.c Core/Src/pattern_fsm.c Core/Src/button_handler.c Core/Src/pattern_storage.c Core/Src/led_status.c Tests/test_pattern.c -o Tests/test_pattern.exe
 .\Tests\test_pattern.exe
 ```
 Các ca kiểm thử:

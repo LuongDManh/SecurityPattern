@@ -6,6 +6,7 @@
 #include "pattern_fsm.h"
 #include "button_handler.h"
 #include "pattern_storage.h"
+#include "led_status.h"
 
 /* Mock storage for FSM tests */
 static bool      g_mock_has_data = false;
@@ -263,12 +264,72 @@ static void test_storage_and_torn_write(void)
     printf("[PASS] test_storage_and_torn_write\n");
 }
 
+static void test_led_and_buzzer_outputs(void)
+{
+    const uint8_t d_good[] = {0, 1, 2, 5};
+    const uint8_t d_bad[] = {0, 3, 6, 7};
+    const uint8_t d_short[] = {0, 1, 2};
+    Pattern_t p_good = make_pattern(d_good, 4);
+    Pattern_t p_bad = make_pattern(d_bad, 4);
+    Pattern_t p_short = make_pattern(d_short, 3);
+
+    g_mock_pattern = p_good;
+    g_mock_has_data = true;
+
+    PatternFSM_t fsm;
+    PatternFSM_Init(&fsm, mock_load, mock_save, 1000U);
+
+    /* Normal idle state: all outputs off */
+    LedStatusOut_t out = LedStatus_ComputeOutputs(&fsm, false, 1000U);
+    assert(!out.green_on && !out.red_on && !out.buzzer_on);
+
+    /* Wrong pattern -> 200ms short beep, red LED on */
+    PatternFSM_OnPatternSubmitted(&fsm, &p_bad, 2000U);
+    out = LedStatus_ComputeOutputs(&fsm, false, 2000U);
+    assert(!out.green_on && out.red_on && out.buzzer_on);
+    out = LedStatus_ComputeOutputs(&fsm, false, 2199U);
+    assert(out.red_on && out.buzzer_on);
+    out = LedStatus_ComputeOutputs(&fsm, false, 2200U);
+    assert(out.red_on && !out.buzzer_on);
+
+    /* Back-to-back short pattern during active error feedback starts fresh 200ms beep */
+    PatternFSM_OnPatternSubmitted(&fsm, &p_short, 2400U);
+    out = LedStatus_ComputeOutputs(&fsm, false, 2400U);
+    assert(out.red_on && out.buzzer_on);
+    out = LedStatus_ComputeOutputs(&fsm, false, 2600U);
+    assert(!out.buzzer_on);
+
+    /* Unlock -> silent, green LED on */
+    PatternFSM_OnPatternSubmitted(&fsm, &p_good, 3000U);
+    out = LedStatus_ComputeOutputs(&fsm, false, 3000U);
+    assert(out.green_on && !out.red_on && !out.buzzer_on);
+    PatternFSM_Tick(&fsm, 8000U);
+    assert(fsm.state == PATTERN_STATE_LOCKED);
+
+    /* 5th wrong attempt -> LOCKOUT: 1000ms long beep */
+    for (int i = 0; i < 4; i++) {
+        PatternFSM_OnPatternSubmitted(&fsm, &p_bad, 9000U + (uint32_t)i * 100U);
+    }
+    PatternFSM_OnPatternSubmitted(&fsm, &p_bad, 10000U);
+    assert(fsm.state == PATTERN_STATE_LOCKOUT);
+    assert(LedStatus_ComputeOutputs(&fsm, false, 10000U).buzzer_on);
+    assert(LedStatus_ComputeOutputs(&fsm, false, 10999U).buzzer_on);
+    assert(!LedStatus_ComputeOutputs(&fsm, false, 11000U).buzzer_on);
+
+    /* Hardware override out of LOCKOUT stops long beep immediately */
+    PatternFSM_OnLongPress3s(&fsm, 10500U);
+    assert(!LedStatus_ComputeOutputs(&fsm, false, 10500U).buzzer_on);
+
+    printf("[PASS] test_led_and_buzzer_outputs\n");
+}
+
 int main(void)
 {
     test_pattern_logic();
     test_pattern_fsm();
     test_button_handler();
     test_storage_and_torn_write();
+    test_led_and_buzzer_outputs();
     printf("ALL HOST UNIT TESTS PASSED!\n");
     return 0;
 }

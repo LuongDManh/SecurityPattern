@@ -10,6 +10,7 @@ static void set_state(PatternFSM_t *fsm, PatternState_t next, uint32_t now_ms)
 static void set_feedback(PatternFSM_t *fsm, PatternFeedback_t fb, uint32_t duration_ms, uint32_t now_ms)
 {
     fsm->feedback = fb;
+    fsm->feedback_enter_ms = now_ms;
     if (duration_ms > 0U) {
         fsm->feedback_until_ms = now_ms + duration_ms;
         fsm->feedback_active = true;
@@ -30,6 +31,7 @@ void PatternFSM_Init(PatternFSM_t *fsm, PatternLoadFn_t load_fn, PatternSaveFn_t
     fsm->wrong_attempts = 0U;
     fsm->feedback = PATTERN_FB_NONE;
     fsm->feedback_active = false;
+    fsm->feedback_enter_ms = now_ms;
     fsm->feedback_until_ms = now_ms;
 
     Pattern_t loaded;
