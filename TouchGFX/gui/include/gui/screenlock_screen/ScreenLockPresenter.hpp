@@ -1,32 +1,31 @@
-#ifndef SCREEN1PRESENTER_HPP
-#define SCREEN1PRESENTER_HPP
+#ifndef SCREENLOCKPRESENTER_HPP
+#define SCREENLOCKPRESENTER_HPP
 
 #include <gui/model/ModelListener.hpp>
 #include <mvp/Presenter.hpp>
 
 using namespace touchgfx;
 
-class Screen1View;
+class ScreenLockView;
 
-class Screen1Presenter : public touchgfx::Presenter, public ModelListener
+class ScreenLockPresenter : public touchgfx::Presenter, public ModelListener
 {
 public:
-    Screen1Presenter(Screen1View& v);
+    ScreenLockPresenter(ScreenLockView& v);
 
     virtual void activate();
     virtual void deactivate();
-    virtual ~Screen1Presenter() {}
+    virtual ~ScreenLockPresenter() {}
 
     virtual void onModelTick(const PatternFSM_t& fsm, bool isHoldingBtn,
                              uint8_t holdProgressPct, uint32_t nowMs);
-
     void submitPattern(const Pattern_t& pattern);
-    void cancelRegister();
 
 private:
-    Screen1Presenter();
+    ScreenLockPresenter();
 
-    Screen1View& view;
+    ScreenLockView& view;
+    bool transitionStarted;
 };
 
-#endif // SCREEN1PRESENTER_HPP
+#endif // SCREENLOCKPRESENTER_HPP

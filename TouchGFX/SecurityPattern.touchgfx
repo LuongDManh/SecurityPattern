@@ -2,7 +2,7 @@
   "Application": {
     "Screens": [
       {
-        "Name": "Screen1",
+        "Name": "ScreenLock",
         "OverrideDefaultBufferSize": true,
         "CanvasBufferSize": 12288,
         "Components": [
@@ -59,22 +59,469 @@
             "Fadeable": true
           },
           {
-            "Type": "BoxProgress",
-            "Name": "holdProgress",
+            "Type": "CustomContainerInstance",
+            "Name": "holdBar",
             "X": 20,
             "Y": 70,
             "Width": 200,
             "Height": 5,
+            "CustomContainerDefinitionName": "HoldBar"
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "patternGrid",
+            "Y": 84,
+            "Width": 240,
+            "Height": 190,
+            "CustomContainerDefinitionName": "PatternGrid"
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "ToUnlocked",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenLock goUnlocked"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "ScreenUnlocked"
+            }
+          },
+          {
+            "InteractionName": "ToLockout",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenLock goLockout"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "ScreenLockout"
+            }
+          },
+          {
+            "InteractionName": "ToRegisterDraw",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenLock goRegisterDraw"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "ScreenRegisterDraw"
+            }
+          },
+          {
+            "InteractionName": "FirstBootRegister",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenLock goFirstBoot"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "ScreenRegisterDraw"
+            }
+          }
+        ],
+        "CustomActions": [
+          {
+            "Name": "goUnlocked"
+          },
+          {
+            "Name": "goLockout"
+          },
+          {
+            "Name": "goRegisterDraw"
+          },
+          {
+            "Name": "goFirstBoot"
+          }
+        ]
+      },
+      {
+        "Name": "ScreenUnlocked",
+        "OverrideDefaultBufferSize": true,
+        "CanvasBufferSize": 12288,
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "bgBox",
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 15,
+              "Green": 23,
+              "Blue": 42
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "titleText",
+            "Y": 12,
+            "Width": 240,
+            "Height": 28,
+            "TextId": "__SingleUse_7CPN",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 34,
+              "Green": 197,
+              "Blue": 94
+            },
+            "Wildcard1": {
+              "TextId": "__SingleUse_T_UL",
+              "UseBuffer": true,
+              "BufferSize": 32
+            },
+            "Fadeable": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "subtitleText",
+            "Y": 44,
+            "Width": 240,
+            "Height": 22,
+            "TextId": "__SingleUse_PNDT",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 34,
+              "Green": 197,
+              "Blue": 94
+            },
+            "Wildcard1": {
+              "TextId": "__SingleUse_S_UL",
+              "UseBuffer": true,
+              "BufferSize": 48
+            },
+            "Fadeable": true
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "holdBar",
+            "X": 20,
+            "Y": 70,
+            "Width": 200,
+            "Height": 5,
+            "CustomContainerDefinitionName": "HoldBar"
+          },
+          {
+            "Type": "Circle",
+            "Name": "statusRing",
+            "X": 70,
+            "Y": 118,
+            "Width": 100,
+            "Height": 100,
+            "Color": {
+              "Red": 34,
+              "Green": 197,
+              "Blue": 94
+            },
+            "CenterX": 50.0,
+            "CenterY": 50.0,
+            "Radius": 44.0,
+            "LineWidth": 4.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "statusLabel",
+            "X": 70,
+            "Y": 154,
+            "Width": 100,
+            "Height": 28,
+            "TextId": "__SingleUse_UNLK",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 34,
+              "Green": 197,
+              "Blue": 94
+            },
+            "Fadeable": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "hintText",
+            "Y": 242,
+            "Width": 240,
+            "Height": 22,
+            "TextId": "__SingleUse_HT01",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            }
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "ToLock",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenUnlocked goLock"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "West",
+              "ActionComponent": "ScreenLock"
+            }
+          },
+          {
+            "InteractionName": "ToRegisterDraw",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenUnlocked goRegisterDraw"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "ScreenRegisterDraw"
+            }
+          }
+        ],
+        "CustomActions": [
+          {
+            "Name": "goLock"
+          },
+          {
+            "Name": "goRegisterDraw"
+          }
+        ]
+      },
+      {
+        "Name": "ScreenLockout",
+        "OverrideDefaultBufferSize": true,
+        "CanvasBufferSize": 12288,
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "bgBox",
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 15,
+              "Green": 23,
+              "Blue": 42
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "titleText",
+            "Y": 12,
+            "Width": 240,
+            "Height": 28,
+            "TextId": "__SingleUse_7CPN",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 68,
+              "Blue": 68
+            },
+            "Wildcard1": {
+              "TextId": "__SingleUse_T_LO",
+              "UseBuffer": true,
+              "BufferSize": 32
+            },
+            "Fadeable": true,
+            "Moveable": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "subtitleText",
+            "Y": 44,
+            "Width": 240,
+            "Height": 22,
+            "TextId": "__SingleUse_PNDT",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 68,
+              "Blue": 68
+            },
+            "Wildcard1": {
+              "TextId": "__SingleUse_S_LO",
+              "UseBuffer": true,
+              "BufferSize": 48
+            },
+            "Fadeable": true
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "holdBar",
+            "X": 20,
+            "Y": 70,
+            "Width": 200,
+            "Height": 5,
+            "CustomContainerDefinitionName": "HoldBar"
+          },
+          {
+            "Type": "Circle",
+            "Name": "statusRing",
+            "X": 70,
+            "Y": 118,
+            "Width": 100,
+            "Height": 100,
+            "Color": {
+              "Red": 239,
+              "Green": 68,
+              "Blue": 68
+            },
+            "CenterX": 50.0,
+            "CenterY": 50.0,
+            "Radius": 44.0,
+            "LineWidth": 4.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "statusLabel",
+            "X": 70,
+            "Y": 144,
+            "Width": 100,
+            "Height": 48,
+            "TextId": "__SingleUse_LOCK",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 68,
+              "Blue": 68
+            },
+            "Fadeable": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "hintText",
+            "Y": 242,
+            "Width": 240,
+            "Height": 22,
+            "TextId": "__SingleUse_HT02",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 148,
+              "Green": 163,
+              "Blue": 184
+            }
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "ToLock",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenLockout goLock"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "West",
+              "ActionComponent": "ScreenLock"
+            }
+          },
+          {
+            "InteractionName": "ToRegisterDraw",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenLockout goRegisterDraw"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "ScreenRegisterDraw"
+            }
+          }
+        ],
+        "CustomActions": [
+          {
+            "Name": "goLock"
+          },
+          {
+            "Name": "goRegisterDraw"
+          }
+        ]
+      },
+      {
+        "Name": "ScreenRegisterDraw",
+        "OverrideDefaultBufferSize": true,
+        "CanvasBufferSize": 12288,
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "bgBox",
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 15,
+              "Green": 23,
+              "Blue": 42
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "titleText",
+            "Y": 12,
+            "Width": 240,
+            "Height": 28,
+            "TextId": "__SingleUse_7CPN",
+            "TextRotation": "0",
             "Color": {
               "Red": 245,
               "Green": 158,
               "Blue": 11
             },
-            "Direction": "Right",
-            "FileNameBackground": "__generated\\alternate_theme_images_widgets_boxprogress_thin_small.png",
-            "IndicatorPositionWidth": 200,
-            "IndicatorPositionHeight": 5,
-            "ProgressRangeMax": 100
+            "Wildcard1": {
+              "TextId": "__SingleUse_T_RD",
+              "UseBuffer": true,
+              "BufferSize": 32
+            },
+            "Fadeable": true,
+            "Moveable": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "subtitleText",
+            "Y": 44,
+            "Width": 240,
+            "Height": 22,
+            "TextId": "__SingleUse_PNDT",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 148,
+              "Green": 163,
+              "Blue": 184
+            },
+            "Wildcard1": {
+              "TextId": "__SingleUse_S_RD",
+              "UseBuffer": true,
+              "BufferSize": 48
+            },
+            "Fadeable": true
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "holdBar",
+            "X": 20,
+            "Y": 70,
+            "Width": 200,
+            "Height": 5,
+            "CustomContainerDefinitionName": "HoldBar"
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "patternGrid",
+            "Y": 84,
+            "Width": 240,
+            "Height": 190,
+            "CustomContainerDefinitionName": "PatternGrid"
           },
           {
             "Type": "FlexButton",
@@ -89,6 +536,7 @@
             "ButtonStyles": [
               {
                 "Type": "TextButtonStyle",
+                "Y": 4,
                 "TextId": "__SingleUse_MV52",
                 "TextRotation": "0",
                 "ColorReleased": {
@@ -108,6 +556,11 @@
                 "Height": 30,
                 "LockToFlexButtonSize": true,
                 "BorderSize": 1,
+                "ColorReleased": {
+                  "Red": 30,
+                  "Green": 41,
+                  "Blue": 59
+                },
                 "ColorPressed": {
                   "Red": 51,
                   "Green": 65,
@@ -126,12 +579,440 @@
               }
             ],
             "Fadeable": true
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "OnCancel",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "cancelBtn"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "onCancelClicked"
+            }
           },
+          {
+            "InteractionName": "ToRegisterConfirm",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenRegisterDraw goConfirm"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "ScreenRegisterConfirm"
+            }
+          },
+          {
+            "InteractionName": "ToLock",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenRegisterDraw goLock"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "West",
+              "ActionComponent": "ScreenLock"
+            }
+          }
+        ],
+        "CustomActions": [
+          {
+            "Name": "goConfirm"
+          },
+          {
+            "Name": "goLock"
+          }
+        ]
+      },
+      {
+        "Name": "ScreenRegisterConfirm",
+        "OverrideDefaultBufferSize": true,
+        "CanvasBufferSize": 12288,
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "bgBox",
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 15,
+              "Green": 23,
+              "Blue": 42
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "titleText",
+            "Y": 12,
+            "Width": 240,
+            "Height": 28,
+            "TextId": "__SingleUse_7CPN",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 245,
+              "Green": 158,
+              "Blue": 11
+            },
+            "Wildcard1": {
+              "TextId": "__SingleUse_T_RC",
+              "UseBuffer": true,
+              "BufferSize": 32
+            },
+            "Fadeable": true,
+            "Moveable": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "subtitleText",
+            "Y": 44,
+            "Width": 240,
+            "Height": 22,
+            "TextId": "__SingleUse_PNDT",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 148,
+              "Green": 163,
+              "Blue": 184
+            },
+            "Wildcard1": {
+              "TextId": "__SingleUse_S_RC",
+              "UseBuffer": true,
+              "BufferSize": 48
+            },
+            "Fadeable": true
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "holdBar",
+            "X": 20,
+            "Y": 70,
+            "Width": 200,
+            "Height": 5,
+            "CustomContainerDefinitionName": "HoldBar"
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "patternGrid",
+            "Y": 84,
+            "Width": 240,
+            "Height": 190,
+            "CustomContainerDefinitionName": "PatternGrid"
+          },
+          {
+            "Type": "FlexButton",
+            "Name": "cancelBtn",
+            "X": 60,
+            "Y": 282,
+            "Width": 120,
+            "Height": 30,
+            "ButtonTrigger": {
+              "Type": "ClickButtonTrigger"
+            },
+            "ButtonStyles": [
+              {
+                "Type": "TextButtonStyle",
+                "Y": 4,
+                "TextId": "__SingleUse_MV52",
+                "TextRotation": "0",
+                "ColorReleased": {
+                  "Red": 226,
+                  "Green": 232,
+                  "Blue": 240
+                },
+                "ColorPressed": {
+                  "Red": 226,
+                  "Green": 232,
+                  "Blue": 240
+                }
+              },
+              {
+                "Type": "BoxWithBorderButtonStyle",
+                "Width": 120,
+                "Height": 30,
+                "LockToFlexButtonSize": true,
+                "BorderSize": 1,
+                "ColorReleased": {
+                  "Red": 30,
+                  "Green": 41,
+                  "Blue": 59
+                },
+                "ColorPressed": {
+                  "Red": 51,
+                  "Green": 65,
+                  "Blue": 85
+                },
+                "ColorBorderReleased": {
+                  "Red": 100,
+                  "Green": 116,
+                  "Blue": 139
+                },
+                "ColorBorderPressed": {
+                  "Red": 56,
+                  "Green": 189,
+                  "Blue": 248
+                }
+              }
+            ],
+            "Fadeable": true
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "OnCancel",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "cancelBtn"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "onCancelClicked"
+            }
+          },
+          {
+            "InteractionName": "ToRegisterSaved",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenRegisterConfirm goSaved"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "ScreenRegisterSaved"
+            }
+          },
+          {
+            "InteractionName": "ToRegisterDraw",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenRegisterConfirm goRegisterDraw"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "West",
+              "ActionComponent": "ScreenRegisterDraw"
+            }
+          },
+          {
+            "InteractionName": "ToLock",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenRegisterConfirm goLock"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "West",
+              "ActionComponent": "ScreenLock"
+            }
+          }
+        ],
+        "CustomActions": [
+          {
+            "Name": "goSaved"
+          },
+          {
+            "Name": "goRegisterDraw"
+          },
+          {
+            "Name": "goLock"
+          }
+        ]
+      },
+      {
+        "Name": "ScreenRegisterSaved",
+        "OverrideDefaultBufferSize": true,
+        "CanvasBufferSize": 12288,
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "bgBox",
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 15,
+              "Green": 23,
+              "Blue": 42
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "titleText",
+            "Y": 12,
+            "Width": 240,
+            "Height": 28,
+            "TextId": "__SingleUse_7CPN",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 34,
+              "Green": 197,
+              "Blue": 94
+            },
+            "Wildcard1": {
+              "TextId": "__SingleUse_T_RS",
+              "UseBuffer": true,
+              "BufferSize": 32
+            },
+            "Fadeable": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "subtitleText",
+            "Y": 44,
+            "Width": 240,
+            "Height": 22,
+            "TextId": "__SingleUse_PNDT",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 34,
+              "Green": 197,
+              "Blue": 94
+            },
+            "Wildcard1": {
+              "TextId": "__SingleUse_S_RS",
+              "UseBuffer": true,
+              "BufferSize": 48
+            },
+            "Fadeable": true
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "holdBar",
+            "X": 20,
+            "Y": 70,
+            "Width": 200,
+            "Height": 5,
+            "CustomContainerDefinitionName": "HoldBar"
+          },
+          {
+            "Type": "Circle",
+            "Name": "statusRing",
+            "X": 70,
+            "Y": 118,
+            "Width": 100,
+            "Height": 100,
+            "Color": {
+              "Red": 34,
+              "Green": 197,
+              "Blue": 94
+            },
+            "CenterX": 50.0,
+            "CenterY": 50.0,
+            "Radius": 44.0,
+            "LineWidth": 4.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "statusLabel",
+            "X": 70,
+            "Y": 154,
+            "Width": 100,
+            "Height": 28,
+            "TextId": "__SingleUse_SAVD",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 34,
+              "Green": 197,
+              "Blue": 94
+            },
+            "Fadeable": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "hintText",
+            "Y": 242,
+            "Width": 240,
+            "Height": 22,
+            "TextId": "__SingleUse_HT03",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 100,
+              "Green": 116,
+              "Blue": 139
+            }
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "ToLock",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenRegisterSaved goLock"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "West",
+              "ActionComponent": "ScreenLock"
+            }
+          },
+          {
+            "InteractionName": "ToRegisterDraw",
+            "Trigger": {
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call ScreenRegisterSaved goRegisterDraw"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "ScreenRegisterDraw"
+            }
+          }
+        ],
+        "CustomActions": [
+          {
+            "Name": "goLock"
+          },
+          {
+            "Name": "goRegisterDraw"
+          }
+        ]
+      }
+    ],
+    "CustomContainerDefinitions": [
+      {
+        "Name": "HoldBar",
+        "Width": 200,
+        "Height": 5,
+        "Components": [
+          {
+            "Type": "BoxProgress",
+            "Name": "holdProgress",
+            "Width": 200,
+            "Height": 5,
+            "Color": {
+              "Red": 245,
+              "Green": 158,
+              "Blue": 11
+            },
+            "Direction": "Right",
+            "FileNameBackground": "__generated\\alternate_theme_images_widgets_boxprogress_thin_small.png",
+            "IndicatorPositionWidth": 200,
+            "IndicatorPositionHeight": 5,
+            "ProgressRangeMax": 100
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "PatternGrid",
+        "Width": 240,
+        "Height": 190,
+        "Components": [
           {
             "Type": "Circle",
             "Name": "dot8",
             "X": 177,
-            "Y": 236,
+            "Y": 152,
             "Width": 16,
             "Height": 16,
             "Color": {
@@ -150,7 +1031,7 @@
             "Type": "Circle",
             "Name": "ring8",
             "X": 163,
-            "Y": 222,
+            "Y": 138,
             "Width": 44,
             "Height": 44,
             "Color": {
@@ -169,7 +1050,7 @@
             "Type": "Circle",
             "Name": "dot7",
             "X": 112,
-            "Y": 236,
+            "Y": 152,
             "Width": 16,
             "Height": 16,
             "Color": {
@@ -188,7 +1069,7 @@
             "Type": "Circle",
             "Name": "ring7",
             "X": 98,
-            "Y": 222,
+            "Y": 138,
             "Width": 44,
             "Height": 44,
             "Color": {
@@ -207,7 +1088,7 @@
             "Type": "Circle",
             "Name": "dot6",
             "X": 47,
-            "Y": 236,
+            "Y": 152,
             "Width": 16,
             "Height": 16,
             "Color": {
@@ -226,7 +1107,7 @@
             "Type": "Circle",
             "Name": "ring6",
             "X": 33,
-            "Y": 222,
+            "Y": 138,
             "Width": 44,
             "Height": 44,
             "Color": {
@@ -245,7 +1126,7 @@
             "Type": "Circle",
             "Name": "dot5",
             "X": 177,
-            "Y": 171,
+            "Y": 87,
             "Width": 16,
             "Height": 16,
             "Color": {
@@ -264,7 +1145,7 @@
             "Type": "Circle",
             "Name": "ring5",
             "X": 163,
-            "Y": 157,
+            "Y": 73,
             "Width": 44,
             "Height": 44,
             "Color": {
@@ -283,7 +1164,7 @@
             "Type": "Circle",
             "Name": "dot4",
             "X": 112,
-            "Y": 171,
+            "Y": 87,
             "Width": 16,
             "Height": 16,
             "Color": {
@@ -302,7 +1183,7 @@
             "Type": "Circle",
             "Name": "ring4",
             "X": 98,
-            "Y": 157,
+            "Y": 73,
             "Width": 44,
             "Height": 44,
             "Color": {
@@ -321,7 +1202,7 @@
             "Type": "Circle",
             "Name": "dot3",
             "X": 47,
-            "Y": 171,
+            "Y": 87,
             "Width": 16,
             "Height": 16,
             "Color": {
@@ -340,7 +1221,7 @@
             "Type": "Circle",
             "Name": "ring3",
             "X": 33,
-            "Y": 157,
+            "Y": 73,
             "Width": 44,
             "Height": 44,
             "Color": {
@@ -359,7 +1240,7 @@
             "Type": "Circle",
             "Name": "dot2",
             "X": 177,
-            "Y": 106,
+            "Y": 22,
             "Width": 16,
             "Height": 16,
             "Color": {
@@ -378,7 +1259,7 @@
             "Type": "Circle",
             "Name": "ring2",
             "X": 163,
-            "Y": 92,
+            "Y": 8,
             "Width": 44,
             "Height": 44,
             "Color": {
@@ -397,7 +1278,7 @@
             "Type": "Circle",
             "Name": "dot1",
             "X": 112,
-            "Y": 106,
+            "Y": 22,
             "Width": 16,
             "Height": 16,
             "Color": {
@@ -416,7 +1297,7 @@
             "Type": "Circle",
             "Name": "ring1",
             "X": 98,
-            "Y": 92,
+            "Y": 8,
             "Width": 44,
             "Height": 44,
             "Color": {
@@ -435,7 +1316,7 @@
             "Type": "Circle",
             "Name": "dot0",
             "X": 47,
-            "Y": 106,
+            "Y": 22,
             "Width": 16,
             "Height": 16,
             "Color": {
@@ -454,7 +1335,7 @@
             "Type": "Circle",
             "Name": "ring0",
             "X": 33,
-            "Y": 92,
+            "Y": 8,
             "Width": 44,
             "Height": 44,
             "Color": {
@@ -470,29 +1351,16 @@
             "CapPrecision": "Butt"
           }
         ],
-        "Interactions": [
-          {
-            "InteractionName": "Interaction1",
-            "Trigger": {
-              "Type": "TriggerClicked",
-              "TriggerComponent": "cancelBtn"
-            },
-            "Action": {
-              "Type": "ActionCustom",
-              "FunctionName": "onCancelClicked"
-            }
-          }
-        ]
+        "Interactions": []
       }
     ],
-    "CustomContainerDefinitions": [],
     "Name": "SecurityPattern",
     "Resolution": {
       "Width": 240,
       "Height": 320
     },
     "SelectedColorDepth": 16,
-    "StartupScreenName": "Screen1",
+    "StartupScreenName": "ScreenRegisterDraw",
     "SelectedStartupLanguage": "GB",
     "TouchGfxPath": "../Middlewares/ST/touchgfx",
     "UIPath": ".",

@@ -21,13 +21,11 @@ public:
                             touchgfx::meta::Nil  //List must always end with meta::Nil !
                             > UserDefinedTransitionTypes;
 
-
-
     /* Calculate largest view, both from generated and user-defined typelists */
     typedef touchgfx::meta::select_type_maxsize< UserDefinedViewTypes >::type MaxUserViewType;
 
     typedef touchgfx::meta::TypeList< MaxGeneratedViewType,
-	        touchgfx::meta::TypeList< MaxUserViewType,
+            touchgfx::meta::TypeList< MaxUserViewType,
                             touchgfx::meta::Nil
                             > > CombinedViewTypes;
 
@@ -40,6 +38,7 @@ public:
             touchgfx::meta::TypeList< MaxUserPresenterType,
                             touchgfx::meta::Nil
                             > > CombinedPresenterTypes;
+
     typedef touchgfx::meta::select_type_maxsize< CombinedPresenterTypes >::type MaxPresenterType;
 
     /* Calculate largest transition, both from generated and user-defined typelists */
@@ -49,6 +48,7 @@ public:
             touchgfx::meta::TypeList< MaxUserTransitionType,
                             touchgfx::meta::Nil
                             > > CombinedTransitionTypes;
+
     typedef touchgfx::meta::select_type_maxsize< CombinedTransitionTypes >::type MaxTransitionType;
 
     static FrontendHeap& getInstance()

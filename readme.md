@@ -42,9 +42,9 @@ Hệ thống hoàn thiện chạy ổn định trên kit **STM32F429I-DISC1** v�
   - Nút nhấn **USER B1 (`PA0`)** mức tích cực cao (Active HIGH, giữ 3 giây để đăng ký).
   - LED trạng thái: **`LD3` (`PG13` - Xanh lá)** và **`LD4` (`PG14` - Đỏ)**.
 - **Phần mềm & Công cụ**:
-  - **TouchGFX Designer 4.27.0** (kiến trúc MVP, CanvasWidgetRenderer buffer tĩnh 12 KB trong `.bss`).
+  - **TouchGFX Designer 4.27.0** (kiến trúc MVP với **2 Custom Container** + **6 Screen** khớp 1-1 với máy trạng thái, dùng `SlideTransition` / `FadeAnimator` / `MoveAnimator`, `CanvasBufferSize = 12288` do Designer quản lý trong `ViewBase`).
   - **STM32CubeIDE** (ARM GCC Toolchain, ST-LINK GDB Server).
-  - **FreeRTOS (CMSIS-RTOS v2)** với `GUI_Task` (stack 32 KB) và HAL Timebase Timer (`stm32f4xx_hal_timebase_tim.c`).
+  - **FreeRTOS (CMSIS-RTOS v2)** chạy mô hình **1 luồng chính duy nhất (`GUI_Task`**, stack 32 KB) và HAL Timebase Timer (`stm32f4xx_hal_timebase_tim.c`).
   - Bộ nhớ Flash nội: **Sector 23** (`0x081E0000` – `0x081FFFFF`, 128 KB, tách riêng trong `STM32F429XX_FLASH.ld`).
 
 ---
@@ -54,43 +54,49 @@ Hệ thống hoàn thiện chạy ổn định trên kit **STM32F429I-DISC1** v�
 ### 4.1. Kiến trúc phần mềm
 
 ```text
-+-------------------------------------------------------------------+
-|                 TouchGFX Layer (C++ / MVP - 240x320)              |
-|  +----------------------+      +-------------------------------+  |
-|  |  PatternLockWidget   |<---->|         Screen1View           |  |
-|  | (Circle+Line, Touch) |      | (Title, Sub, PA0 Bar, Cancel) |  |
-|  +----------------------+      +---------------+---------------+  |
-|                                                |                  |
-|                                +---------------v---------------+  |
-|                                |       Screen1Presenter        |  |
-|                                +---------------+---------------+  |
-|                                                |                  |
-|                                +---------------v---------------+  |
-|                                |     Model (tick ~60Hz)        |  |
-|                                +-------+---------------+-------+  |
-+----------------------------------------|---------------|----------+
-                                         |               |
-+----------------------------------------v---------------v----------+
-|          Application Logic Layer (Pure C - Unit Testable)         |
-|  +----------------------+      +-------------------------------+  |
-|  |   pattern_logic.c    |<-----|         pattern_fsm.c         |  |
-|  | (3x3 rules, midpoint)|      | (Unlock 5s, Lockout 15s, Reg) |  |
-|  +----------------------+      +-------+---------------+-------+  |
-+----------------------------------------|---------------|----------+
-                                         |               |
-+----------------------------------------v---------------v----------+
-|             Hardware Service Layer (STM32F429 HAL)                |
-|  +--------------------+  +--------------------+  +-------------+  |
-|  | pattern_storage.c  |  |  button_handler.c  |  | led_status.c|  |
-|  | (Flash Sector 23,  |  | (PA0 30ms debounce |  | (LD3 PG13,  |  |
-|  |  Append + SW CRC32)|  |  + 3000ms hold)    |  |  LD4 PG14)  |  |
-|  +--------------------+  +--------------------+  +-------------+  |
-+-------------------------------------------------------------------+
++------------------------------------------------------------------------+
+|            TouchGFX Layer (C++ / MVP - 240x320 - 1 GUI_Task)           |
+|  +---------------------------+      +-------------------------------+  |
+|  |   2 Custom Containers     |      |   6 Screens (1-1 với FSM)     |  |
+|  |  - HoldBar (BoxProgress PA0) |      |  - ScreenLock (Startup)       |  |
+|  |  - PatternGrid +            |      |  - ScreenUnlocked (OK, 5s)    |  |
+|  |    PatternLockWidget        |      |  - ScreenLockout (!, 15s)     |  |
+|  +---------------------------+      |  - ScreenRegisterDraw + Cancel|  |
+|                                     |  - ScreenRegisterConfirm      |  |
+|                                     |  - ScreenRegisterSaved (SAVED)|  |
+|                                     +---------------+---------------+  |
+|                                                     |                  |
+|                                     +---------------v---------------+  |
+|                                     |  Designer CustomActions +     |  |
+|                                     |  6 Presenters                 |  |
+|                                     +---------------+---------------+  |
+|                                                     |                  |
+|                                     +---------------v---------------+  |
+|                                     |   Model::tick() (HAL_GetTick) |  |
+|                                     +-------+---------------+-------+  |
++---------------------------------------------|---------------|----------+
+                                              |               |
++---------------------------------------------v---------------v----------+
+|          Application Logic Layer (Pure C - Unit Testable)              |
+|  +---------------------------+      +-------------------------------+  |
+|  |     pattern_logic.c       |<-----|         pattern_fsm.c         |  |
+|  | (3x3 rules, midpoint)     |      | (Unlock 5s, Lockout 15s, Reg) |  |
+|  +---------------------------+      +-------+---------------+-------+  |
++---------------------------------------------|---------------|----------+
+                                              |               |
++---------------------------------------------v---------------v----------+
+|             Hardware Service Layer (STM32F429 HAL)                     |
+|  +--------------------+  +--------------------+  +------------------+  |
+|  | pattern_storage.c  |  |  button_handler.c  |  |   led_status.c   |  |
+|  | (Flash Sector 23,  |  | (PA0 30ms debounce |  | (LD3 PG13,       |  |
+|  |  Append + SW CRC32)|  |  + 3000ms hold)    |  |  LD4 PG14)       |  |
+|  +--------------------+  +--------------------+  +------------------+  |
++------------------------------------------------------------------------+
 ```
 
 ### 4.2. Đánh số 9 điểm (lưới 3x3)
 
-Vùng lưới `PatternLockWidget` đặt tại `(x = 0, y = 84)` kích thước `240 × 190 px`, bước lưới `65 px`:
+Vùng lưới `PatternGrid` / `PatternLockWidget` đặt tại `(x = 0, y = 84)` kích thước `240 × 190 px`, bước lưới `65 px`:
 
 ```text
     Cột 0 (x=55)      Cột 1 (x=120)     Cột 2 (x=185)
@@ -163,11 +169,13 @@ Trong `STM32F429XX_FLASH.ld`, 128 KB cuối của Flash nội được tách kh�
 | `Core/Src/pattern_storage.c/.h` | Đọc/ghi append-only trên Flash Sector 23, Software CRC32, chống torn-write |
 | `Core/Src/button_handler.c/.h` | Chống dội phím 30 ms, đếm giữ liên tục 3000 ms (one-shot) và tính tiến độ `0..100%` |
 | `Core/Src/led_status.c/.h` | Điều khiển LED `LD3` (Green) và `LD4` (Red) theo trạng thái hệ thống |
-| `TouchGFX/assets/texts/texts.xml` | Khai báo `T_TITLE`, `T_SUBTITLE`, `T_CANCEL` và wildcard ASCII `0x20-0x7E` |
+| `TouchGFX/assets/texts/texts.xml` | Khai báo các Typography (`Title`, `Subtitle`, `Button`, `Large`...) và Text IDs cho 6 màn hình |
+| `TouchGFX/SecurityPattern.touchgfx` | Định nghĩa 2 Custom Container (`HoldBar`, `PatternGrid`), 6 Screen có chữ/màu riêng, `CustomActions` & mũi tên chuyển Screen |
+| `TouchGFX/gui/.../HoldBar.cpp/.hpp` | Custom Container quản lý `holdProgress` giữ `PA0` 3s và helper UI dùng chung (`PatternUi`) |
+| `TouchGFX/gui/.../PatternGrid.cpp/.hpp` | Custom Container chứa 18 hình `Circle` và gắn `PatternLockWidget` bên dưới |
 | `TouchGFX/gui/.../PatternLockWidget.cpp/.hpp` | Widget lưới 9 điểm dùng `Circle` + `Line`, tối ưu chạm/kéo cho cảm ứng điện trở |
 | `TouchGFX/gui/.../Model.cpp/.hpp` | Đọc `HAL_GetTick()` và `PA0` trong `Model::tick()`, cập nhật FSM & LED (hỗ trợ `#ifndef SIMULATOR`) |
-| `TouchGFX/gui/.../Screen1Presenter.cpp/.hpp` | Cầu nối dữ liệu và sự kiện giữa `Model` và `Screen1View` |
-| `TouchGFX/gui/.../Screen1View.cpp/.hpp` | Hiển thị giao diện Dark Mode, banner trạng thái, đếm ngược, thanh progress 3s và nút `CANCEL` |
+| `TouchGFX/gui/src/screen*_screen/` | 6 cặp `View` / `Presenter`: `ScreenLock`, `ScreenUnlocked`, `ScreenLockout`, `ScreenRegisterDraw`, `ScreenRegisterConfirm`, `ScreenRegisterSaved` |
 | `Tests/test_pattern.c` | Bộ kiểm thử tự động (Host Unit Tests) chạy bằng `gcc` trên PC |
 
 ### 4.6. Đặc tả hàm chính
@@ -199,13 +207,14 @@ bool     ButtonHandler_Update(ButtonHandler_t *btn, bool is_pressed, uint32_t no
 uint8_t  ButtonHandler_GetProgressPct(const ButtonHandler_t *btn); // Tiến độ giữ nút 0..100%
 ```
 
-#### `TouchGFX/gui/` (`Model`, `PatternLockWidget`, `Screen1View`)
+#### `TouchGFX/gui/` (`Model`, `HoldBar`, `PatternGrid`, 6 Screens)
 ```cpp
-void Model::tick();                                        // Polling PA0, cập nhật FSM/LED, đẩy trạng thái lên View
+void Model::tick();                                        // Polling PA0, cập nhật FSM/LED, đẩy trạng thái lên Presenter
+void HoldBar::updateProgress(bool isHoldingBtn, uint8_t holdPct); // Cập nhật BoxProgress giữ PA0 3s
 void PatternLockWidget::handleClickEvent(const ClickEvent& evt); // Bắt điểm đầu (R=24px) & bắt đầu đếm 70ms khi nhả tay
 void PatternLockWidget::handleDragEvent(const DragEvent& evt);   // Bắt điểm khi kéo (R=18px) & vẽ đoạn rubber-band
 void PatternLockWidget::tick(uint32_t nowMs);              // Chốt pattern sau 70ms nhả tay liên tục
-void Screen1View::updateFromModel(const PatternFSM_t& fsm, bool isHoldingBtn, uint8_t holdPct, uint32_t nowMs);
+void Screen*View::routeToState(PatternState_t next, ...);  // Gọi Custom Action do Designer sinh để chuyển Screen
 ```
 
 ---
@@ -241,7 +250,6 @@ gcc -Wall -Wextra -Werror -std=c11 -DHOST_TEST -I Core/Inc \
     Core/Src/pattern_fsm.c \
     Core/Src/button_handler.c \
     Core/Src/pattern_storage.c \
-    Core/Src/led_status.c \
     Tests/test_pattern.c \
     -o Tests/test_pattern
 ./Tests/test_pattern

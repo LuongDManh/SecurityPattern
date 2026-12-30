@@ -21,6 +21,54 @@
       <Text Id="__SingleUse_SUB0" Alignment="Left" TypographyId="Subtitle">
         <Translation Language="GB">Hold USER 3s to register</Translation>
       </Text>
+      <Text Id="__SingleUse_T_UL" Alignment="Left" TypographyId="Title">
+        <Translation Language="GB">UNLOCKED!</Translation>
+      </Text>
+      <Text Id="__SingleUse_S_UL" Alignment="Left" TypographyId="Subtitle">
+        <Translation Language="GB">Auto lock in 5s...</Translation>
+      </Text>
+      <Text Id="__SingleUse_T_LO" Alignment="Left" TypographyId="Title">
+        <Translation Language="GB">LOCKED OUT</Translation>
+      </Text>
+      <Text Id="__SingleUse_S_LO" Alignment="Left" TypographyId="Subtitle">
+        <Translation Language="GB">Try again in 15s</Translation>
+      </Text>
+      <Text Id="__SingleUse_T_RD" Alignment="Left" TypographyId="Title">
+        <Translation Language="GB">REGISTER NEW</Translation>
+      </Text>
+      <Text Id="__SingleUse_S_RD" Alignment="Left" TypographyId="Subtitle">
+        <Translation Language="GB">Draw new pattern (4-9)</Translation>
+      </Text>
+      <Text Id="__SingleUse_T_RC" Alignment="Left" TypographyId="Title">
+        <Translation Language="GB">CONFIRM PATTERN</Translation>
+      </Text>
+      <Text Id="__SingleUse_S_RC" Alignment="Left" TypographyId="Subtitle">
+        <Translation Language="GB">Draw pattern again</Translation>
+      </Text>
+      <Text Id="__SingleUse_T_RS" Alignment="Left" TypographyId="Title">
+        <Translation Language="GB">PATTERN SAVED!</Translation>
+      </Text>
+      <Text Id="__SingleUse_S_RS" Alignment="Left" TypographyId="Subtitle">
+        <Translation Language="GB">Locking device...</Translation>
+      </Text>
+      <Text Id="__SingleUse_UNLK" Alignment="Center" TypographyId="Title">
+        <Translation Language="GB">OK</Translation>
+      </Text>
+      <Text Id="__SingleUse_LOCK" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">!</Translation>
+      </Text>
+      <Text Id="__SingleUse_SAVD" Alignment="Center" TypographyId="Title">
+        <Translation Language="GB">SAVED</Translation>
+      </Text>
+      <Text Id="__SingleUse_HT01" Alignment="Center" TypographyId="Subtitle">
+        <Translation Language="GB">Hold USER 3s to change</Translation>
+      </Text>
+      <Text Id="__SingleUse_HT02" Alignment="Center" TypographyId="Subtitle">
+        <Translation Language="GB">Please wait...</Translation>
+      </Text>
+      <Text Id="__SingleUse_HT03" Alignment="Center" TypographyId="Subtitle">
+        <Translation Language="GB">Stored in Flash memory</Translation>
+      </Text>
     </TextGroup>
   </Texts>
   <Typographies>

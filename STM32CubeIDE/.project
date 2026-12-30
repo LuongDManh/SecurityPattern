@@ -355,19 +355,79 @@
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/common/PatternLockWidget.cpp</locationURI>
 		</link>
 		<link>
+			<name>Application/User/gui/HoldBar.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/containers/HoldBar.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/PatternGrid.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/containers/PatternGrid.cpp</locationURI>
+		</link>
+		<link>
 			<name>Application/User/gui/Model.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/model/Model.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/gui/Screen1Presenter.cpp</name>
+			<name>Application/User/gui/ScreenLockPresenter.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screen1_screen/Screen1Presenter.cpp</locationURI>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenlock_screen/ScreenLockPresenter.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/gui/Screen1View.cpp</name>
+			<name>Application/User/gui/ScreenLockView.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screen1_screen/Screen1View.cpp</locationURI>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenlock_screen/ScreenLockView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ScreenLockoutPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenlockout_screen/ScreenLockoutPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ScreenLockoutView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenlockout_screen/ScreenLockoutView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ScreenRegisterConfirmPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenregisterconfirm_screen/ScreenRegisterConfirmPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ScreenRegisterConfirmView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenregisterconfirm_screen/ScreenRegisterConfirmView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ScreenRegisterDrawPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenregisterdraw_screen/ScreenRegisterDrawPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ScreenRegisterDrawView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenregisterdraw_screen/ScreenRegisterDrawView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ScreenRegisterSavedPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenregistersaved_screen/ScreenRegisterSavedPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ScreenRegisterSavedView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenregistersaved_screen/ScreenRegisterSavedView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ScreenUnlockedPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenunlocked_screen/ScreenUnlockedPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ScreenUnlockedView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/screenunlocked_screen/ScreenUnlockedView.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/ApplicationFontProvider.cpp</name>
@@ -490,9 +550,44 @@
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/common/FrontendApplicationBase.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/generated/Screen1ViewBase.cpp</name>
+			<name>Application/User/generated/HoldBarBase.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/screen1_screen/Screen1ViewBase.cpp</locationURI>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/containers/HoldBarBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/PatternGridBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/containers/PatternGridBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/ScreenLockViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/screenlock_screen/ScreenLockViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/ScreenLockoutViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/screenlockout_screen/ScreenLockoutViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/ScreenRegisterConfirmViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/screenregisterconfirm_screen/ScreenRegisterConfirmViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/ScreenRegisterDrawViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/screenregisterdraw_screen/ScreenRegisterDrawViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/ScreenRegisterSavedViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/screenregistersaved_screen/ScreenRegisterSavedViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/ScreenUnlockedViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/screenunlocked_screen/ScreenUnlockedViewBase.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/BitmapDatabase.cpp</name>

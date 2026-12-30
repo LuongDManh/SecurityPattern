@@ -21,6 +21,7 @@ public:
     void submitPattern(const Pattern_t& pattern);
     void cancelRegister();
     const PatternFSM_t& getFsm() const { return fsm; }
+    uint32_t getLastNowMs() const { return lastNowMs; }
 
 protected:
     ModelListener*  modelListener;
